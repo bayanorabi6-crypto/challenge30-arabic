@@ -7,10 +7,10 @@
 <section id="home"><div class="hero"><small>دراما • طرب • ثقافة • لهجات</small><h1>30 ثانية… ورّونا شطارتكم!</h1><p>كوّنوا فرقكم، وكل فريق يختار مواضيعه بنفسه. مرّروا الجهاز واجمعوا النقاط!</p></div>
 <div class="card"><h2>إعداد المباراة</h2><div class="field"><label>عدد الفرق (من 2 إلى 4)</label><select id="count"><option>2</option><option>3</option><option>4</option></select></div><div id="names"></div>
 <div class="field"><label>مدة الجولة</label><select id="duration"><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select></div>
-<div class="field"><label>عدد الأسئلة لكل لاعب</label><select id="rounds"><option>10</option><option>15</option><option>20</option></select></div></div>
+<div class="field"><label>عدد الأسئلة لكل فريق</label><select id="rounds"><option>10</option><option>15</option><option>20</option></select></div></div>
 <div class="card"><h2>مواضيع كل فريق</h2><p class="muted">كل فريق يختار تصنيفاً واحداً أو أكثر، والفرق مش مضطرة تختار نفس المواضيع.</p><div id="teamCategories"></div></div><button class="primary" id="start">ابدأوا التحدي ←</button></section>
 <section id="game" class="hidden"><div class="card"><div class="gamehead"><div><small id="turn"></small><h2 id="player"></h2><small id="progress"></small></div><div class="timer" id="timer">30</div></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><small id="category"></small></div><button class="ghost" id="finish">إنهاء دور الفريق</button></section>
-<section id="handoff" class="hidden"><div class="hero"><h1 id="handoffTitle">سلّموا الجهاز للفريق التالي</h1><p id="handoffText"></p></div><button class="primary" id="next">ابدأ اللاعب التالي ←</button><button class="ghost" id="early">عرض النتائج</button></section>
+<section id="handoff" class="hidden"><div class="hero"><h1 id="handoffTitle">سلّموا الجهاز للفريق التالي</h1><p id="handoffText"></p></div><button class="primary" id="next">ابدأ الفريق التالي ←</button><button class="ghost" id="early">عرض النتائج</button></section>
 <section id="results" class="hidden"><div class="hero"><h1 id="winner"></h1><p>النتيجة النهائية للمباراة</p></div><div class="card"><h2>الترتيب</h2><div id="board"></div></div><button class="primary" id="again">مباراة جديدة</button></section>
 <div class="footer">CHALLENGE 30 ARABIC • لعبة أسئلة مجانية</div></main>
 <script>
