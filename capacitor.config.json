@@ -1,0 +1,6 @@
+{
+  "appId": "com.challenge30.arabic",
+  "appName": "تحدي 30 العربي",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
