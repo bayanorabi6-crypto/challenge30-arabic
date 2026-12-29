@@ -226,5 +226,5 @@ function endTurn(){if(turnEnded)return;turnEnded=true;clearInterval(clock);if(tu
 $("finish").onclick=endTurn;$("next").onclick=()=>{if(turnEnded&&turn<players.length-1){turn++;begin()}};$("early").onclick=results;
 function results(){clearInterval(clock);let s=[...players].sort((a,b)=>b.score-a.score);$("winner").textContent=s.length>1&&s[0].score===s[1].score?"🏆 تعادل!":`🏆 الفائز: ${s[0].name}`;$("board").innerHTML=s.map((p,i)=>`<div class="row"><span>#${i+1}　${p.name}</span><b>${p.score} نقطة</b></div>`).join("");screen("results")}
 $("again").onclick=()=>{screen("home");setup()};
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
 </script></body></html>
