@@ -1,4 +1,4 @@
-const CACHE_NAME='challenge30-ar-v7';
+const CACHE_NAME='challenge30-ar-v8';
 const ASSETS=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -8,10 +8,17 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
-  event.respondWith(caches.match(event.request,{cacheName:CACHE_NAME}).then(cached=>cached||fetch(event.request).then(response=>{
-    if(response.ok&&new URL(event.request.url).origin===self.location.origin){
-      const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));
-    }
+  const url=new URL(event.request.url);
+  const isPage=event.request.mode==='navigate'||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/challenge30-arabic/');
+  if(isPage){
+    event.respondWith(fetch(event.request,{cache:'no-store'}).then(response=>{
+      if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./index.html',copy));}
+      return response;
+    }).catch(()=>caches.match('./index.html')));
+    return;
+  }
+  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
+    if(response.ok&&url.origin===self.location.origin){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
     return response;
   })));
 });
